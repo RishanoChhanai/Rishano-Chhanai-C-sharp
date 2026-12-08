@@ -107,7 +107,6 @@ namespace RIshano_Chhanai_C__opdrachten
 
                     //cornflakes
                     case "cornflakes":
-                        dood = true;
                         Console.WriteLine("je pakt melk en cornflakes. Alleen je melk is te oud. niet erg. MAAR JE CORNFLAKES IS OP! Dus je gaat dood door hartpijn. " + GameOver);
                         keuze = Console.ReadLine();
                         Keuze(keuze);
@@ -144,6 +143,13 @@ namespace RIshano_Chhanai_C__opdrachten
                 return;
             }
 
+            if (!IsGeldig(locatie, keuze))
+            {
+                Console.WriteLine("\nDaar kan je niet naartoe vanuit hier.");
+                Console.ReadKey();
+                return;
+            }
+
             geschiedenis.Add(locatie); // huidige locatie opslaan vóór je verder gaat
 
             switch (keuze)
@@ -152,11 +158,9 @@ namespace RIshano_Chhanai_C__opdrachten
                 case "beneden":  //dit is om naar beneden te gaan
                     locatie = "beneden";
                     break;
-
                 case "balkon":
                     locatie = "balkon";
                     break;
-
                 case "badkamer":
                     locatie = "badkamer";
                     break;
@@ -196,13 +200,35 @@ namespace RIshano_Chhanai_C__opdrachten
 
                 // check voor fout spelling
                 default:
-                    geschiedenis.RemoveAt(geschiedenis.Count - 1); 
+                    geschiedenis.RemoveAt(geschiedenis.Count - 1); // ongeldige keuze: niet als bezoek tellen
                     Console.WriteLine("\nDaar kan je niet naartoe of je mist een hoofdletter/spelling fout. Of ik heb de spelling fout gemaakt in de code.");
                     Console.ReadKey();
                     break;
 
             }
 
+        }
+
+    
+        private bool IsGeldig(string vanuit, string keuze)
+        {
+            switch (vanuit)
+            {
+                case "slaapkamer":
+                    return keuze == "beneden" || keuze == "badkamer" || keuze == "balkon";
+                case "badkamer":
+                    return keuze == "douchen";
+                case "balkon":
+                    return keuze == "spring";
+                case "beneden":
+                    return keuze == "keuken" || keuze == "woonkamer" || keuze == "raam";
+                case "woonkamer":
+                    return keuze == "tv";
+                case "keuken":
+                    return keuze == "pannekoek" || keuze == "cornflakes" || keuze == "frikandelbroodje";
+                default:
+                    return false;
+            }
         }
     }
 }
