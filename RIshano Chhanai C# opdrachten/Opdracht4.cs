@@ -30,15 +30,12 @@ internal class Opdracht4
             {
                 Console.WriteLine("In Amerika op je 40ste/na je 40ste kom je in een programma tegen oudersdom discriminatie.");
             }
-        }else
+        }
+        else
         {
             Console.WriteLine("je bent " + leeftijd + " jaar oud. ");
             Console.WriteLine("je mag niet stemmen");
         }
-
-        
-            
-        
 
         bool IsAdult(int age)
         {
