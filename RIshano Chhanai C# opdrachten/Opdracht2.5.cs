@@ -1,11 +1,12 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace RIshano_Chhanai_C__opdrachten
 {
     public class Opdracht2_5
     {
         string locatie = "slaapkamer";
-        string vorigeLocatie = "slaapkamer";
+        List<string> geschiedenis = new List<string>(); // onthoudt de hele route
         string GameOver = "GameOver Typ in (opnieuw)";
         bool dood = false;
         public void Start()
@@ -27,7 +28,7 @@ namespace RIshano_Chhanai_C__opdrachten
                         Keuze(keuze);
                         break;
 
-                        //badkamer opties
+                    //badkamer opties
                     case "badkamer":
                         dood = false;
                         Console.WriteLine("je bent in de badkamer. alleen je hebt hier niks te zoeken. \n1. ga douchen (douchen). \n2. terug (terug) ");
@@ -35,29 +36,29 @@ namespace RIshano_Chhanai_C__opdrachten
                         Keuze(keuze);
                         break;
 
-                        //eerste verkeerde weg
+                    //eerste verkeerde weg
                     case "douchen":
                         dood = true;
                         Console.WriteLine("je doet de douch aan en gaat de douch in. Alleen je hebt je kleding nog aan en gaat dood door hart pijn. " + GameOver);
-                            keuze = Console.ReadLine();
+                        keuze = Console.ReadLine();
                         Keuze(keuze);
                         break;
 
-                        //balkon
+                    //balkon
                     case "balkon":
-                        dood = true;
+                        dood = false;
                         Console.WriteLine("je bent op het balkon. je kan hier helemaal niks. \n1 spring eraf (spring). \n2. terug (terug)");
                         keuze = Console.ReadLine();
                         Keuze(keuze);
                         break;
-                        //springen van de balkon 
+                    //springen van de balkon 
                     case "spring":
                         dood = true;
                         Console.WriteLine("je spring van de balkon af.Je beland veiliog op de grond.Alleen iemand komt en slaat je neer. " + GameOver);
                         keuze = Console.ReadLine();
-                            Keuze(keuze);
+                        Keuze(keuze);
                         break;
-                        //Beneden keuze.
+                    //Beneden keuze.
                     case "beneden":
                         dood = false;
                         Console.WriteLine("je bent naar beneden gegaan. je kan \n1 naar de keuken (keuken). \n2 naar de woonkamer (woonkamer). \n3 raam (raam) \n4 terug (terug)");
@@ -69,7 +70,7 @@ namespace RIshano_Chhanai_C__opdrachten
                     case "woonkamer":
                         dood = false;
                         Console.WriteLine("je zit in de woonkamer.\n1. kijk tv (tv). \n2 terug (terug)");
-                            keuze = Console.ReadLine();
+                        keuze = Console.ReadLine();
                         Keuze(keuze);
                         break;
 
@@ -77,10 +78,10 @@ namespace RIshano_Chhanai_C__opdrachten
                     case "tv":
                         dood = true;
                         Console.WriteLine("Je doet de tv aan alleen je vergat je doel en bent dood gestorven. " + GameOver);
-                           keuze = Console.ReadLine();
+                        keuze = Console.ReadLine();
                         Keuze(keuze);
                         break;
-                        //raam keuze
+                    //raam keuze
                     case "raam":
                         dood = true;
                         Console.WriteLine("Je springt uit de raam en je bent  veilig alleen iemand heeft haat aan jou en slaat je dood. je bent dod. " + GameOver);
@@ -88,7 +89,7 @@ namespace RIshano_Chhanai_C__opdrachten
                         Keuze(keuze);
                         break;
 
-                        //keuken
+                    //keuken
                     case "keuken":
                         dood = false;
                         Console.WriteLine("je gaat de goede kant op. Je kan 3 dingen kiezen op te eten.\n1 pannekoek maken. (pannekoek) \n2 cornflakes (cornflakes) \n3 frikandelbroodje met energy (frikandelbroodje)");
@@ -106,6 +107,7 @@ namespace RIshano_Chhanai_C__opdrachten
 
                     //cornflakes
                     case "cornflakes":
+                        dood = true;
                         Console.WriteLine("je pakt melk en cornflakes. Alleen je melk is te oud. niet erg. MAAR JE CORNFLAKES IS OP! Dus je gaat dood door hartpijn. " + GameOver);
                         keuze = Console.ReadLine();
                         Keuze(keuze);
@@ -123,21 +125,26 @@ namespace RIshano_Chhanai_C__opdrachten
             }
         }
 
-      
+
         private void Keuze(string keuze)
         {
             if (keuze == "terug" && dood == false)
             {
-                locatie = vorigeLocatie;
+                if (geschiedenis.Count > 0)
+                {
+                    locatie = geschiedenis[geschiedenis.Count - 1]; // laatste bezochte locatie pakken
+                    geschiedenis.RemoveAt(geschiedenis.Count - 1);  // en uit de lijst verwijderen
+                }
                 return;
             }
-            if(keuze == "opnieuw" && dood == true)
+            if (keuze == "opnieuw" && dood == true)
             {
                 locatie = "slaapkamer";
+                geschiedenis.Clear(); // geschiedenis resetten bij een nieuw spel
                 return;
             }
 
-            vorigeLocatie = locatie;
+            geschiedenis.Add(locatie); // huidige locatie opslaan vóór je verder gaat
 
             switch (keuze)
             {
@@ -145,13 +152,15 @@ namespace RIshano_Chhanai_C__opdrachten
                 case "beneden":  //dit is om naar beneden te gaan
                     locatie = "beneden";
                     break;
+
                 case "balkon":
                     locatie = "balkon";
                     break;
+
                 case "badkamer":
                     locatie = "badkamer";
                     break;
-                    //beneden opties
+                //beneden opties
                 case "keuken":
                     locatie = "keuken";
                     break;
@@ -164,17 +173,17 @@ namespace RIshano_Chhanai_C__opdrachten
                 case "spring":
                     locatie = "spring";
                     break;
-                    
-                    //badkamer optie
+
+                //badkamer optie
                 case "douchen":
                     locatie = "douchen";
                     break;
-                    //woonkamer optie
+                //woonkamer optie
                 case "tv":
                     locatie = "tv";
                     break;
 
-                    //alle keuken opties
+                //alle keuken opties
                 case "pannekoek":
                     locatie = "pannekoek";
                     break;
@@ -185,8 +194,9 @@ namespace RIshano_Chhanai_C__opdrachten
                     locatie = "frikandelbroodje";
                     break;
 
-                    // check voor fout spelling
+                // check voor fout spelling
                 default:
+                    geschiedenis.RemoveAt(geschiedenis.Count - 1); 
                     Console.WriteLine("\nDaar kan je niet naartoe of je mist een hoofdletter/spelling fout. Of ik heb de spelling fout gemaakt in de code.");
                     Console.ReadKey();
                     break;
@@ -196,5 +206,3 @@ namespace RIshano_Chhanai_C__opdrachten
         }
     }
 }
-
-
