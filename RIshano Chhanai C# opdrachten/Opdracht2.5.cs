@@ -23,7 +23,7 @@ namespace RIshano_Chhanai_C__opdrachten
                     //begin opties
                     case "slaapkamer":
                         dood = false;
-                        Console.WriteLine("je bent in je slaapkamer je doel is om ontbijt te eten. wat ga je doen? \n1 naar beneden (beneden). \n2 naar de badkamer(badkamer). \n3. naar de balkon (balkon)");
+                        Console.WriteLine("je bent in je slaapkamer je doel is om ontbijt te eten. wat ga je doen? \n- naar beneden (beneden). \n- naar de badkamer(badkamer). \n- naar de balkon (balkon)");
                         keuze = Console.ReadLine();
                         Keuze(keuze);
                         break;
@@ -31,7 +31,7 @@ namespace RIshano_Chhanai_C__opdrachten
                     //badkamer opties
                     case "badkamer":
                         dood = false;
-                        Console.WriteLine("je bent in de badkamer. alleen je hebt hier niks te zoeken. \n1. ga douchen (douchen). \n2. terug (terug) ");
+                        Console.WriteLine("je bent in de badkamer. alleen je hebt hier niks te zoeken. \n-ga douchen (douchen). \n-terug (terug) ");
                         keuze = Console.ReadLine();
                         Keuze(keuze);
                         break;
@@ -47,7 +47,7 @@ namespace RIshano_Chhanai_C__opdrachten
                     //balkon
                     case "balkon":
                         dood = false;
-                        Console.WriteLine("je bent op het balkon. je kan hier helemaal niks. \n1 spring eraf (spring). \n2. terug (terug)");
+                        Console.WriteLine("je bent op het balkon. je kan hier helemaal niks. \n-spring eraf (spring). \n-terug (terug)");
                         keuze = Console.ReadLine();
                         Keuze(keuze);
                         break;
@@ -61,7 +61,7 @@ namespace RIshano_Chhanai_C__opdrachten
                     //Beneden keuze.
                     case "beneden":
                         dood = false;
-                        Console.WriteLine("je bent naar beneden gegaan. je kan \n1 naar de keuken (keuken). \n2 naar de woonkamer (woonkamer). \n3 raam (raam) \n4 terug (terug)");
+                        Console.WriteLine("je bent naar beneden gegaan. je kan \n-naar de keuken (keuken). \n-naar de woonkamer (woonkamer). \n-raam (raam) \n-terug (terug)");
                         keuze = Console.ReadLine();
                         Keuze(keuze);
                         break;
@@ -69,7 +69,7 @@ namespace RIshano_Chhanai_C__opdrachten
                     //woonkamer
                     case "woonkamer":
                         dood = false;
-                        Console.WriteLine("je zit in de woonkamer.\n1. kijk tv (tv). \n2 terug (terug)");
+                        Console.WriteLine("je zit in de woonkamer.\n-kijk tv (tv). \n-terug (terug)");
                         keuze = Console.ReadLine();
                         Keuze(keuze);
                         break;
@@ -92,7 +92,7 @@ namespace RIshano_Chhanai_C__opdrachten
                     //keuken
                     case "keuken":
                         dood = false;
-                        Console.WriteLine("je gaat de goede kant op. Je kan 3 dingen kiezen op te eten.\n1 pannekoek maken. (pannekoek) \n2 cornflakes (cornflakes) \n3 frikandelbroodje met energy (frikandelbroodje)");
+                        Console.WriteLine("je gaat de goede kant op. Je kan 3 dingen kiezen op te eten.\n-pannekoek maken. (pannekoek) \n-cornflakes (cornflakes) \n-frikandelbroodje met energy (frikandelbroodje)");
                         keuze = Console.ReadLine();
                         Keuze(keuze);
                         break;
@@ -153,7 +153,7 @@ namespace RIshano_Chhanai_C__opdrachten
             geschiedenis.Add(locatie); // huidige locatie opslaan vóór je verder gaat
 
             switch (keuze)
-            {
+            { 
                 //slaapkamer opties
                 case "beneden":  //dit is om naar beneden te gaan
                     locatie = "beneden";
