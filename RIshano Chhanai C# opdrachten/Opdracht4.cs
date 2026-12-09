@@ -1,49 +1,53 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 
 internal class Opdracht4
 {
     public void Start()
     {
-        Console.WriteLine("Wat is jouw geboorte jaar?");
+        Console.WriteLine("Wat is jouw geboortejaar?");
         int jaar = int.Parse(Console.ReadLine());
-        Console.WriteLine($"je bent geboren in " + jaar);
-        int currentjaar = 2026;
-        int leeftijd = currentjaar - jaar;
+        Console.WriteLine("je bent geboren in " + jaar);
 
-        if (IsAdult(leeftijd))
+        int leeftijd = BerekenLeeftijd(jaar);
+        Console.WriteLine("je bent " + leeftijd + " jaar oud.");
+
+        GeefLeeftijdsBoodschap(leeftijd);
+    }
+
+   
+    private int BerekenLeeftijd(int geboortejaar)
+    {
+        int currentjaar = 2026;
+        return currentjaar - geboortejaar;
+    }
+
+ 
+    private bool IsAdult(int leeftijd)
+    {
+        return leeftijd >= 18;
+    }
+
+    private void GeefLeeftijdsBoodschap(int leeftijd)
+    {
+        if (!IsAdult(leeftijd))
         {
-            Console.WriteLine("je bent " + leeftijd + " jaar oud. ", "je mag stemmen");
-            if (leeftijd >= 21)
-            {
-                Console.WriteLine("je mag legaal alcohol drinken in america.");
-            }
-            else if (leeftijd >= 30)
-            {
-                Console.WriteLine("je mag beginnen met pensioen planning");
-            }
-            else
-            {
-                Console.WriteLine("In Amerika op je 40ste/na je 40ste kom je in een programma tegen oudersdom discriminatie.");
-            }
+            Console.WriteLine("je mag niet stemmen");
+            return;
+        }
+
+        Console.WriteLine("je mag stemmen");
+
+        if (leeftijd >= 18 && leeftijd < 21)
+        {
+            Console.WriteLine("je mag nog niet legaal alcohol drinken in Amerika, bijna wel!");
+        }
+        else if (leeftijd >= 21 && leeftijd < 40)
+        {
+            Console.WriteLine("je mag legaal alcohol drinken in Amerika.");
         }
         else
         {
-            Console.WriteLine("je bent " + leeftijd + " jaar oud. ");
-            Console.WriteLine("je mag niet stemmen");
+            Console.WriteLine("In Amerika kom je op je 40ste/na je 40ste in aanmerking voor bescherming tegen leeftijdsdiscriminatie.");
         }
-
-        bool IsAdult(int age)
-        {
-            return age >= 18;
-        }
-
-        
     }
-
-
 }

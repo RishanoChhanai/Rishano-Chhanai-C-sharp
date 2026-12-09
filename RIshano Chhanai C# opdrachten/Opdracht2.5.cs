@@ -6,7 +6,7 @@ namespace RIshano_Chhanai_C__opdrachten
     public class Opdracht2_5
     {
         string locatie = "slaapkamer";
-        List<string> geschiedenis = new List<string>(); // onthoudt de hele route
+        List<string> geschiedenis = new List<string>(); 
         string GameOver = "GameOver Typ in (opnieuw)";
         bool dood = false;
         public void Start()
@@ -131,15 +131,15 @@ namespace RIshano_Chhanai_C__opdrachten
             {
                 if (geschiedenis.Count > 0)
                 {
-                    locatie = geschiedenis[geschiedenis.Count - 1]; // laatste bezochte locatie pakken
-                    geschiedenis.RemoveAt(geschiedenis.Count - 1);  // en uit de lijst verwijderen
+                    locatie = geschiedenis[geschiedenis.Count - 1]; 
+                    geschiedenis.RemoveAt(geschiedenis.Count - 1);  
                 }
                 return;
             }
             if (keuze == "opnieuw" && dood == true)
             {
                 locatie = "slaapkamer";
-                geschiedenis.Clear(); // geschiedenis resetten bij een nieuw spel
+                geschiedenis.Clear(); 
                 return;
             }
 
@@ -150,7 +150,7 @@ namespace RIshano_Chhanai_C__opdrachten
                 return;
             }
 
-            geschiedenis.Add(locatie); // huidige locatie opslaan vóór je verder gaat
+            geschiedenis.Add(locatie); 
 
             switch (keuze)
             { 
@@ -200,7 +200,7 @@ namespace RIshano_Chhanai_C__opdrachten
 
                 // check voor fout spelling
                 default:
-                    geschiedenis.RemoveAt(geschiedenis.Count - 1); // ongeldige keuze: niet als bezoek tellen
+                    geschiedenis.RemoveAt(geschiedenis.Count - 1);
                     Console.WriteLine("\nDaar kan je niet naartoe of je mist een hoofdletter/spelling fout. Of ik heb de spelling fout gemaakt in de code.");
                     Console.ReadKey();
                     break;
