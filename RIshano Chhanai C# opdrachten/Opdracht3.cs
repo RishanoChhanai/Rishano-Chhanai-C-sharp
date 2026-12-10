@@ -6,9 +6,6 @@ internal class Opdracht3
 
     public void Start()
     {
-        bool gamerunt = true;
-        while (gamerunt == true)
-        {
             Console.WriteLine("wat voor weer is het? \nzonnig. \nbewolkt. \nregen");
             string antwoord = Console.ReadLine();
             if (antwoord.Any(char.IsDigit))
@@ -63,4 +60,3 @@ internal class Opdracht3
             }
         }
     }
-}

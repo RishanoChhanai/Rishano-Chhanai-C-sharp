@@ -49,6 +49,8 @@
     <Compile Include="Opdracht2.cs" />
     <Compile Include="Opdracht3.cs" />
     <Compile Include="Opdracht4.cs" />
+    <Compile Include="Opdracht5.cs" />
+    <Compile Include="Opdracht6.cs" />
     <Compile Include="TestOpage.cs" />
     <Compile Include="Testopgave.cs" />
     <Compile Include="Program.cs" />
