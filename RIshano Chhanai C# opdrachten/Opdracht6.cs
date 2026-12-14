@@ -29,12 +29,12 @@ namespace RIshano_Chhanai_C__opdrachten
                     if(nummer > randomnummer)
                     {
                         Console.Clear();
-                        Console.WriteLine("je bent te hoog! " + attemps);
+                        Console.WriteLine("je bent te hoog! " + attemps + " attempt/attempts");
                     }
                     if (nummer < randomnummer)
                     {
                         Console.Clear();
-                        Console.WriteLine("je bent te laag " + attemps);
+                        Console.WriteLine("je bent te laag " + attemps + " attempt/attempts");
                     }
                    
                 }

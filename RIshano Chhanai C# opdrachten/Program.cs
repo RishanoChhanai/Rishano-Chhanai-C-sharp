@@ -10,7 +10,8 @@ namespace RIshano_Chhanai_C__opdrachten
     {
         static void Main(string[] args)
         {
-            new Opdracht6().Start();
+            new Opdracht7().Start();
+
         }
     }
 }
