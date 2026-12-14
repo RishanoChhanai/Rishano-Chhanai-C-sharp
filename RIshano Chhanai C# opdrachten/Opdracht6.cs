@@ -14,9 +14,12 @@ namespace RIshano_Chhanai_C__opdrachten
             Console.WriteLine("Het maximum getal is 20!!!");
             Random rnd = new Random();
             int randomnummer = rnd.Next(1, 21);
-            while (true)
+            bool running = true;
+
+            while (running)
             {
                 Console.WriteLine("Typ in een nummer");
+
                 if (int.TryParse(Console.ReadLine(), out int nummer))
                 {
                     attemps++;

@@ -52,6 +52,8 @@
     <Compile Include="Opdracht5.cs" />
     <Compile Include="Opdracht6.cs" />
     <Compile Include="Opdracht7.cs" />
+    <Compile Include="Opdracht8.cs" />
+    <Compile Include="test.cs" />
     <Compile Include="TestOpage.cs" />
     <Compile Include="Testopgave.cs" />
     <Compile Include="Program.cs" />
