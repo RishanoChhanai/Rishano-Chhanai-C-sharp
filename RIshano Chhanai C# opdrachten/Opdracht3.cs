@@ -32,21 +32,20 @@ internal class Opdracht3
                 Console.WriteLine("Ongeldige invoer: voer een geldig getal in.");
                 return;
             }
-            //zonnig optie
+           
             if (temp > 20 && antwoord == "zonnig")
             {
                 Console.WriteLine("Het is warm, je hoeft geen jas aan. Drink genoeg water!");
                
                 
-                //bewolkt o
+               
             }
             else if (temp > 20 && antwoord == "bewolkt")
             {
-                //bewolkt optie
                 Console.WriteLine("Doe een dunne jas aan want het kan mogelijk regenen");
                
             }
-            //regen optie
+           
             else if (temp > 20 && antwoord == "regen")
             {
                 Console.WriteLine("Doe nogsteeds een jas aan want het regent en anders een paraplu.");
