@@ -33,7 +33,7 @@ namespace RIshano_Chhanai_C__opdrachten
                     double percentage = (plekken[i] / (double)100) * 100;
                     Console.WriteLine(i + 1 + ": " + plekken[i] + " keer (" + percentage + "%)");
                 }
-                Console.WriteLine($"{hoogste} index: {index}");
+                Console.WriteLine($"{hoogste} Nummer: {index}");
                    
             }
         }
